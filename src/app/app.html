@@ -1,0 +1,50 @@
+<main class="comments-shell">
+  <section class="page-title">
+    <h1>Gestión de Comentarios</h1>
+    <p class="subtitle">Consumimos la API de JsonPlaceholder y también conservamos los comentarios que agregues.</p>
+
+    <div class="stats-row">
+      <article class="stat-card">
+        <span>Comentarios cargados</span>
+        <strong>{{ commentCount }}</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Fecha actual</span>
+        <strong>{{ todayLabel }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <app-listado-input
+    [form]="form"
+    [isEditing]="isEditing"
+    [submitLabel]="submitLabel"
+    (submitted)="submitComment($event)"
+    (cancelled)="cancelEdit()"
+  ></app-listado-input>
+
+  @if (successMessage) {
+    <section class="panel message-panel">
+      <p class="message success">{{ successMessage }}</p>
+    </section>
+  }
+
+  @if (errorMessage) {
+    <section class="panel message-panel">
+      <p class="message error">{{ errorMessage }}</p>
+    </section>
+  }
+
+  @if (loading) {
+    <section class="panel message-panel">
+      <p class="message success">Cargando comentarios desde la API...</p>
+    </section>
+  }
+
+  <app-listado-list
+    [comments]="comments"
+    (editRequested)="startEdit($event)"
+    (deleteRequested)="deleteComment($event.id)"
+  ></app-listado-list>
+</main>

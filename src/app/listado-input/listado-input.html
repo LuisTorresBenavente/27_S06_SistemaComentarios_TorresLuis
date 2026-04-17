@@ -1,0 +1,13 @@
+<section class="panel form-panel">
+	<h2>{{ isEditing ? 'Editar Usuario' : 'Agregar Usuario' }}</h2>
+
+	<form class="comment-form" (ngSubmit)="submit()">
+		<input type="text" name="name" [(ngModel)]="form.name" placeholder="Nombre" />
+		<input type="email" name="email" [(ngModel)]="form.email" placeholder="Email" />
+		<input type="text" name="comment" [(ngModel)]="form.comment" placeholder="Comentario" />
+		<button type="submit">{{ submitLabel }}</button>
+		@if (isEditing) {
+			<button type="button" class="secondary-button" (click)="cancel()">Cancelar</button>
+		}
+	</form>
+</section>
